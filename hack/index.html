@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>System Console</title>
+<style>
+  html,body{
+    height:100%;
+    margin:0;
+    background:#000;
+    color:#0f0;
+    font-family: monospace;
+    padding:1rem;
+    overflow:hidden;
+  }
+</style>
+</head>
+<body>
+<pre id="console"></pre>
+<script>
+const lines = [
+  "[ACCESS GRANTED]",
+  "Initializing secure protocols...",
+  "Scanning local directories...",
+  "Decrypting files...",
+  "Success! 😆",
+  "YOU'RE — GAY!"
+];
+let i=0;
+function addLine(){
+  if(i<lines.length){
+    document.getElementById('console').textContent += lines[i]+"\n";
+    i++;
+  } else {
+    document.getElementById('console').textContent += ".";
+  }
+  setTimeout(addLine, 700);
+}
+addLine();
+</script>
+</body>
+</html>
