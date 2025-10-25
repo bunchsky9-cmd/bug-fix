@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blue Screen (Fake)</title>
+  <style>
+    html,body{ height:100%; margin:0; }
+    body{
+      background:#010b2a; /* darker fallback */
+      font-family: "Consolas", "Courier New", monospace;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .bsod{
+      background: linear-gradient(180deg, #0078d7 0%, #005ea6 100%);
+      color: #fff;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:3rem;
+      box-sizing:border-box;
+    }
+
+    .box{
+      max-width:900px;
+      text-align:left;
+      line-height:1.6;
+      font-size:1.05rem;
+      color: #cfe9ff;
+    }
+
+    .emoji{
+      font-size:4rem;
+      margin-bottom: .25rem;
+    }
+
+    .headline{
+      font-size:1.35rem;
+      font-weight:700;
+      margin-bottom:.6rem;
+      color:#fff;
+    }
+
+    .code{
+      background: rgba(0,0,0,0.08);
+      padding:.6rem;
+      border-radius:6px;
+      display:inline-block;
+      margin-top:.6rem;
+      color:#e9f4ff;
+    }
+
+    .hint{ margin-top:1rem; opacity:.95; }
+
+    .btn{
+      margin-top:1.25rem;
+      display:inline-block;
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding:.6rem .9rem;
+      border-radius:6px;
+      text-decoration:none;
+      cursor:pointer;
+      border: none;
+      font-family: inherit;
+      font-size: .95rem;
+    }
+
+    /* small screens */
+    @media (max-width:560px){
+      .emoji{ font-size:3rem; }
+      .box{ font-size:.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bsod">
+    <div class="box" role="alert" aria-live="polite">
+      <div class="emoji">💥</div>
+      <div class="headline">Your Phone ran into a problem and needs to restart.</div>
+      <div>We're just collecting some error info, and then we'll restart for you.</div>
+
+      <div class="hint"><span class="code">0x0000007E</span> — If you'd like, press the button below to simulate a restart.</div>
+
+      <button class="btn" id="restartBtn">Restart</button>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('restartBtn');
+    btn.addEventListener('click', ()=> {
+      btn.disabled = true;
+      btn.textContent = 'Restarting…';
+      // simple visual restart: fade out and show small message
+      document.querySelector('.bsod').style.transition = 'opacity 700ms ease';
+      document.querySelector('.bsod').style.opacity = '0';
+      setTimeout(()=> {
+        document.body.innerHTML = '<div style="height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui, -apple-system, Roboto, sans-serif;">System restarted — welcome back.</div>';
+      }, 750);
+    });
+  </script>
+</body>
+</html>
